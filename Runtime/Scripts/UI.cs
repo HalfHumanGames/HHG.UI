@@ -33,10 +33,10 @@ namespace HHG.UI.Runtime
         [System.Flags]
         public enum Options
         {
-            RememberSection = 1 << 0,
-            ForgetSelectionOnClose = 1 << 1,
-            RestorePreviousSelection = 1 << 2,
-            All = -1
+            SelectDefaultOnFocus = 1 << 0,
+            SelectPreviousOnOpen = 1 << 1,
+            DontRestoreSelectionOnClose = 1 << 2,
+            InstantTransitions = 1 << 3
         }
 
         public object Id { get; set; } = null;
@@ -70,7 +70,7 @@ namespace HHG.UI.Runtime
         [SerializeField] protected string customId;
         [SerializeField, FormerlySerializedAs("SelectOnFocus")] protected Selectable select;
 
-        [SerializeField] protected Options options = Options.All;
+        [SerializeField, ShowWarningIf(nameof(isSelectPreviousOnOpenIgnored), true, "SelectPreviousOnOpen has no effect while SelectDefaultOnFocus is on.", DisableField = false)] protected Options options;
         [SerializeField] protected OpenState state = OpenState.Open;
         [SerializeField] protected FocusState focus = FocusState.Focused;
         [SerializeField] protected bool backEnabled = true;
@@ -152,11 +152,13 @@ namespace HHG.UI.Runtime
         public void DisableBack() => backEnabled = false;
         public void ResetSelection() => selectionToRemember = null;
 
-        private IEnumerator OpenAsync(bool instant = false) => WaitForAnimationToFinishAsync(OpenInternalAsync(instant));
-        private IEnumerator CloseAsync(bool instant = false) => WaitForAnimationToFinishAsync(CloseInternalAsync(instant));
+        private IEnumerator OpenAsync(bool instant = false) => WaitForAnimationToFinishAsync(OpenInternalAsync(IsInstant(instant)));
+        private IEnumerator CloseAsync(bool instant = false) => WaitForAnimationToFinishAsync(CloseInternalAsync(IsInstant(instant)));
         private IEnumerator ToggleAsync(bool instant = false) => IsOpen ? CloseAsync(instant) : OpenAsync(instant);
-        private IEnumerator FocusAsync(bool instant = false) => WaitForAnimationToFinishAsync(FocusInternalAsync(instant));
-        private IEnumerator UnfocusAsync(bool instant = false) => WaitForAnimationToFinishAsync(UnfocusInternalAsync(instant));
+        private IEnumerator FocusAsync(bool instant = false) => WaitForAnimationToFinishAsync(FocusInternalAsync(IsInstant(instant)));
+        private IEnumerator UnfocusAsync(bool instant = false) => WaitForAnimationToFinishAsync(UnfocusInternalAsync(IsInstant(instant)));
+        private bool IsInstant(bool instant) => instant || options.HasFlag(Options.InstantTransitions);
+        private bool isSelectPreviousOnOpenIgnored => options.HasFlag(Options.SelectDefaultOnFocus) && options.HasFlag(Options.SelectPreviousOnOpen);
 
         protected virtual void Awake()
         {
@@ -285,7 +287,7 @@ namespace HHG.UI.Runtime
         {
             canvasGroup.interactable = false;
 
-            if (options.HasFlag(Options.RememberSection))
+            if (!options.HasFlag(Options.SelectDefaultOnFocus))
             {
                 if (EventSystem.current.TryGetCurrentSelection(out Selectable selection) && this.IsChild(selection))
                 {
@@ -304,7 +306,7 @@ namespace HHG.UI.Runtime
 
             Selectable selection = EventSystem.current.GetCurrentSelectable();
 
-            if (options.HasFlag(Options.RestorePreviousSelection))
+            if (!options.HasFlag(Options.DontRestoreSelectionOnClose))
             {
                 if (selection && !this.IsChild(selection))
                 {
@@ -321,12 +323,12 @@ namespace HHG.UI.Runtime
         {
             canvasGroup.alpha = 0f;
 
-            if (options.HasFlag(Options.ForgetSelectionOnClose))
+            if (!options.HasFlag(Options.SelectPreviousOnOpen))
             {
                 ResetSelection();
             }
 
-            if (options.HasFlag(Options.RestorePreviousSelection))
+            if (!options.HasFlag(Options.DontRestoreSelectionOnClose))
             {
                 if (selectionToRestore != null)
                 {
@@ -356,7 +358,7 @@ namespace HHG.UI.Runtime
             }
             else
             {
-                if (options.HasFlag(Options.RememberSection) && selectionToRemember)
+                if (!options.HasFlag(Options.SelectDefaultOnFocus) && selectionToRemember)
                 {
                     selectionToRemember.Select();
                 }

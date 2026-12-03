@@ -671,7 +671,7 @@ MonoBehaviour:
   center: 1
   customId: 
   select: {fileID: 3410788394170125689}
-  options: -1
+  options: 0
   state: 2
   focus: 0
   backEnabled: 1
