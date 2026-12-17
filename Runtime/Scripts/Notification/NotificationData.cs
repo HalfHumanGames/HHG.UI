@@ -1,10 +1,9 @@
-using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace HHG.UI.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class NotificationData
     {
         [FormerlySerializedAs("text"), TextArea] public string Text;

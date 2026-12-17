@@ -1,0 +1,23 @@
+{
+    "name": "HHG.UI.Editor",
+    "rootNamespace": "HHG.UI.Editor",
+    "references": [
+        "GUID:577c71cf5f126914286a5e75afcbdb03",
+        "GUID:8413476b1284ef74fa7300662f10cca9",
+        "GUID:58e50624d553f054bb18bfdd8f73e24c",
+        "GUID:696a0953692949b40bec8730e64e1fdd",
+        "GUID:1b845e2499b39be4aab3e6ac2c8aa02a",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

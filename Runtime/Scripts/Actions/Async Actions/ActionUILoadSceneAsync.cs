@@ -1,18 +1,17 @@
 using HHG.Common.Runtime;
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace HHG.UI.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class ActionUILoadSceneAsync : IActionAsync
     {
         [SerializeField] private SerializedScene sceneName;
         [SerializeField] private LoadingScreenAsset loadingScreen;
 
-        private Action onLoaded;
+        private System.Action onLoaded;
         private float timestamp;
 
         public ActionUILoadSceneAsync()
@@ -20,7 +19,7 @@ namespace HHG.UI.Runtime
 
         }
 
-        public ActionUILoadSceneAsync(SerializedScene sceneName, LoadingScreenAsset loadingScreen = null, Action onLoaded = null)
+        public ActionUILoadSceneAsync(SerializedScene sceneName, LoadingScreenAsset loadingScreen = null, System.Action onLoaded = null)
         {
             this.sceneName = sceneName;
             this.loadingScreen = loadingScreen;

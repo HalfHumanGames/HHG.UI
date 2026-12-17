@@ -1,11 +1,10 @@
 using HHG.Common.Runtime;
-using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace HHG.UI.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class ActionUI : IAction
     {
         public enum Action
@@ -26,7 +25,7 @@ namespace HHG.UI.Runtime
 
         public void Invoke(MonoBehaviour invoker)
         {
-            Type type = ui == null ? null : Type.GetType(ui.Value);
+            System.Type type = ui == null ? null : System.Type.GetType(ui.Value);
 
             if (ui is UIAssetT asset)
             {

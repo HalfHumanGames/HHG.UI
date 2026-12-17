@@ -1,11 +1,10 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace HHG.UI.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class LoadingScreenData
     {
         public float MinDuration;

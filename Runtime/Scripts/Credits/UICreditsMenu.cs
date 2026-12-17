@@ -1,5 +1,4 @@
 using HHG.Common.Runtime;
-using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -51,7 +50,7 @@ namespace HHG.UI.Runtime
 
             blankSpaceBefore = AddBlankSpace(height);
 
-            string[] lines = credits.text.Split(Environment.NewLine);
+            string[] lines = credits.text.Split(System.Environment.NewLine);
 
             foreach (string line in lines)
             {
@@ -126,7 +125,7 @@ namespace HHG.UI.Runtime
 
             for (int i = 0; i < parts.Length; i++)
             {
-                labels[i].text += parts[i].Trim() + Environment.NewLine;
+                labels[i].text += parts[i].Trim() + System.Environment.NewLine;
             }
         }
 

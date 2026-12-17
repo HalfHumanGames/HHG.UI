@@ -1,5 +1,4 @@
 using HHG.Common.Runtime;
-using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -8,7 +7,7 @@ namespace HHG.UI.Runtime
     [CreateAssetMenu(fileName = "UI", menuName = "HHG/Assets/Variable/UI")]
     public class UIAsset : StringAsset
     {
-        public Type Type => Type.GetType(Value);
+        public System.Type Type => System.Type.GetType(Value);
 
         [SerializeField, FormerlySerializedAs("view")] private GameObject prefab;
 

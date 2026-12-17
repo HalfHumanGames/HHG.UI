@@ -3,8 +3,7 @@
   "version": "1.0.1",
   "displayName": "HHG - UI",
   "description": "UI system for Unity",
-  "unity": "2020.3",
-  "unityRelease": "6f1",
+  "unity": "6000.0",
   "documentationUrl": "https://github.com/HalfHumanGames/HHG.UI/blob/main/README.md",
   "changelogUrl": "https://github.com/HalfHumanGames/HHG.UI/blob/main/CHANGELOG.md",
   "licensesUrl": "https://github.com/HalfHumanGames/HHG.UI/blob/main/LICENSE",
@@ -21,6 +20,7 @@
   },
   "dependencies": {
     "com.halfhumangames.common": "1.0.1",
-    "com.unity.textmeshpro": "3.0.8"
+    "com.unity.inputsystem": "1.8.1",
+    "com.unity.ugui": "2.0.0"
   }
 }
